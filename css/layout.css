@@ -1,0 +1,253 @@
+/* ==========================================================================
+   SITE HEADER / NAV
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-sm) var(--space-md);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+/* .nav__menu wraps BOTH the links and the actions (login/signup/theme) as
+   one unit, so mobile has a single dropdown to toggle rather than two
+   separately-positioned ones. No fragile "guess the pixel offset" math. */
+.nav__menu {
+  display: none;
+}
+
+.nav__links {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.nav__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--color-border);
+}
+
+.nav__toggle {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+}
+
+.nav__toggle span {
+  width: 22px;
+  height: 2px;
+  background-color: var(--color-text);
+}
+
+/* Mobile dropdown state: toggled by ui/nav.js adding .is-open to .nav__menu */
+.nav__menu.is-open {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-md);
+}
+
+/* ==========================================================================
+   MAIN CONTENT SECTIONS: shared width + vertical rhythm
+   ========================================================================== */
+main > section {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-md);
+}
+
+/* ==========================================================================
+   HERO
+   ========================================================================== */
+.hero {
+  padding: 0 0 var(--space-2xl);
+  max-width: none;
+}
+
+.hero__content {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-2xl) var(--space-md) 0;
+  text-align: center;
+}
+
+.hero__title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  max-width: 18ch;
+  margin: 0 auto var(--space-sm);
+}
+
+.hero__subtitle {
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* ==========================================================================
+   VALUE PROPS GRID
+   ========================================================================== */
+.value-props__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+/* ==========================================================================
+   TRUST SECTION
+   ========================================================================== */
+.trust {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.trust__badges {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+/* ==========================================================================
+   MARKETS PREVIEW
+   ========================================================================== */
+.markets-preview__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+/* ==========================================================================
+   CTA BAND
+   ========================================================================== */
+.cta-band {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-xl) var(--space-md);
+}
+
+.site-footer__grid {
+  max-width: var(--content-max);
+  margin: 0 auto var(--space-lg);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-lg);
+}
+
+.site-footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.risk-disclaimer,
+.copyright {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  margin-bottom: var(--space-xs);
+}
+
+/* ==========================================================================
+   RESPONSIVE: DESKTOP (>=768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .nav__menu {
+    /* display: contents "unwraps" this element. Its children (.nav__links
+       and .nav__actions) become direct flex items of .nav itself, so the
+       header reads as 3 balanced zones (logo / links / actions) instead of
+       logo fighting one single lump for space. Mobile keeps the wrapper
+       intact for the dropdown; only desktop unwraps it. */
+    display: contents;
+  }
+
+  .nav__links {
+    flex-direction: row;
+    gap: var(--space-lg);
+  }
+
+  .nav__actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  .nav__toggle {
+    display: none;
+  }
+
+  .hero__actions {
+    flex-direction: row;
+  }
+
+  .value-props__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .trust {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .trust__text {
+    flex: 1;
+  }
+
+  .trust__badges {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .markets-preview__header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .site-footer__grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+}

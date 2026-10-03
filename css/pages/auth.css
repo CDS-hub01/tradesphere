@@ -1,0 +1,216 @@
+/* ==========================================================================
+   AUTH PAGES, shared between login.html and signup.html since they're
+   visually the exact same shell. One file avoids duplicating this layout
+   twice for what is functionally one page pattern with two forms.
+   ========================================================================== */
+
+.auth-body {
+  min-height: 100vh;
+}
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+}
+
+.auth-shell__logo {
+  font-size: 1.25rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.auth-card__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: var(--space-xs);
+}
+
+.auth-card__subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  margin-bottom: var(--space-lg);
+}
+
+/* ---- Google sign-in button: visual-only placeholder, clearly honest
+   about it via the toast shown on click (wired in pages/auth.js). White
+   background with the full-color Google "G" matches Google's own brand
+   guidelines, this is the one part of their real button we CAN recreate
+   faithfully, since it's just a static visual, not live auth rendering. ---- */
+.google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-md);
+  background-color: #ffffff;
+  color: #1f1f1f;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition:
+    box-shadow 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.google-btn:hover {
+  background-color: #f8f8f8;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ---- "or" divider between the Google button and the email form ---- */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--color-border);
+}
+
+.form-field__label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.auth-forgot-link {
+  font-size: 0.8rem;
+  color: var(--color-accent);
+}
+
+.auth-forgot-link:hover {
+  text-decoration: underline;
+}
+
+/* ---- Password field with show/hide toggle ---- */
+.password-field {
+  position: relative;
+}
+
+.password-field input {
+  padding-right: 44px;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+}
+
+.password-toggle:hover {
+  color: var(--color-text);
+}
+
+.password-toggle__icon {
+  width: 18px;
+  height: 18px;
+  position: absolute;
+}
+
+/* Default state: password hidden, "eye" icon shown (click to reveal).
+   js/pages/auth.js will toggle a .is-visible class on the button to
+   flip which icon shows and which input type is active. */
+.password-toggle__icon--hide {
+  display: none;
+}
+
+.password-toggle.is-visible .password-toggle__icon--show {
+  display: none;
+}
+
+.password-toggle.is-visible .password-toggle__icon--hide {
+  display: block;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: var(--space-sm);
+}
+
+.auth-switch {
+  text-align: center;
+  margin-top: var(--space-md);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.auth-switch a {
+  color: var(--color-accent);
+  font-weight: 500;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Terms checkbox (signup only, but lives here since it's part of
+   the shared auth form pattern) ---- */
+.auth-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.auth-checkbox input {
+  margin-top: 3px;
+  accent-color: var(--color-accent);
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.auth-checkbox a {
+  color: var(--color-accent);
+}
+
+.auth-checkbox a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Minimal footer for auth pages, just the essentials, not the
+   full 4-column site footer, to keep this screen distraction-free. ---- */
+.auth-footer {
+  text-align: center;
+  padding: 0 var(--space-md) var(--space-lg);
+}
+
+.auth-footer .risk-disclaimer,
+.auth-footer .copyright {
+  max-width: 480px;
+  margin: 0 auto var(--space-xs);
+}

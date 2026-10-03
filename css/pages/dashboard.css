@@ -1,0 +1,100 @@
+/* ==========================================================================
+   DASHBOARD PAGE: styles specific to dashboard.html only.
+   Shared app-shell structure (sidebar, topbar) lives in app-shell.css.
+   ========================================================================== */
+
+.portfolio-summary {
+  display: grid;
+  gap: var(--space-md);
+  grid-template-columns: 1fr;
+  margin-bottom: var(--space-lg);
+}
+
+.summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: relative;
+}
+
+.summary-card__icon {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  width: 20px;
+  height: 20px;
+  color: var(--color-text-muted);
+}
+
+.summary-card--primary .summary-card__icon {
+  color: var(--color-accent);
+}
+
+.summary-card--primary {
+  border-color: var(--color-accent);
+}
+
+.summary-card__label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.summary-card__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.summary-card__change {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.dashboard-section {
+  margin-bottom: var(--space-lg);
+}
+
+.dashboard-section__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+}
+
+.dashboard-section__header .section-title {
+  font-size: 1.25rem;
+}
+
+.watchlist-empty {
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.watchlist-empty__icon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 640px) {
+  .portfolio-summary {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .portfolio-summary {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

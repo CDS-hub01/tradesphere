@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TradeSphere · One Platform. Multiple Markets.</title>
+    <meta
+      name="description"
+      content="Trade stocks, crypto, and forex from a single account. Real-time prices, transparent fees, built for traders at every level."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/home.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav">
+        <a href="index.html" class="nav__logo">Trade<span>Sphere</span></a>
+
+        <div class="nav__menu" id="nav-menu">
+          <nav class="nav__links">
+            <a href="markets.html">Markets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+
+          <div class="nav__actions">
+            <button type="button" class="theme-toggle" id="theme-toggle">
+              <svg
+                class="theme-toggle__icon theme-toggle__icon--sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="2" x2="12" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="22" />
+                <line x1="4.2" y1="4.2" x2="5.6" y2="5.6" />
+                <line x1="18.4" y1="18.4" x2="19.8" y2="19.8" />
+                <line x1="2" y1="12" x2="4" y2="12" />
+                <line x1="20" y1="12" x2="22" y2="12" />
+                <line x1="4.2" y1="19.8" x2="5.6" y2="18.4" />
+                <line x1="18.4" y1="5.6" x2="19.8" y2="4.2" />
+              </svg>
+              <svg
+                class="theme-toggle__icon theme-toggle__icon--moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                />
+              </svg>
+            </button>
+            <a href="login.html" class="nav__login">Log in</a>
+            <a href="signup.html" class="btn btn--primary">Get started</a>
+          </div>
+        </div>
+
+        <button type="button" class="nav__toggle" id="nav-toggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="ticker-strip" id="ticker-strip">
+          <div class="ticker-strip__track" id="ticker-track">
+            <span class="ticker-item">Loading live prices…</span>
+          </div>
+        </div>
+
+        <div class="hero__content">
+          <p
+            class="mono"
+            style="
+              color: var(--color-text-muted);
+              letter-spacing: 0.06em;
+              margin-bottom: var(--space-xs);
+            "
+          >
+            STOCKS · CRYPTO · FOREX
+          </p>
+          <h1 class="hero__title">Every market. One account.</h1>
+          <p class="hero__subtitle">
+            Trade stocks, crypto, and forex side by side, with live pricing and
+            the tools to actually understand what you're holding.
+          </p>
+          <div class="hero__actions">
+            <a href="signup.html" class="btn btn--primary btn--lg"
+              >Create free account</a
+            >
+            <a href="markets.html" class="link-arrow">See live markets →</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="candle-divider"></div>
+
+      <section class="value-props">
+        <h2 class="section-title section-title--center">
+          Built to hold your whole portfolio
+        </h2>
+
+        <div class="value-props__grid">
+          <article class="value-card">
+            <h3>Multi-asset, one login</h3>
+            <p>
+              Stop juggling three different apps for three different markets.
+              Stocks, crypto, and forex live in the same dashboard.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <h3>Prices that move in real time</h3>
+            <p>
+              Every quote on TradeSphere comes from live market data, not a
+              delayed snapshot from an hour ago.
+            </p>
+          </article>
+
+          <article class="value-card">
+            <h3>Built for first trades, not just fast ones</h3>
+            <p>
+              Clear charts, plain-language fees, and a dashboard that explains
+              what you're looking at, no jargon required.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <div class="candle-divider candle-divider--reverse"></div>
+
+      <section class="trust">
+        <div class="trust__text">
+          <p
+            class="mono"
+            style="
+              color: var(--color-accent);
+              font-size: 0.8rem;
+              letter-spacing: 0.06em;
+              margin-bottom: var(--space-xs);
+            "
+          >
+            WHY TRADERS CHOOSE TRADESPHERE
+          </p>
+          <h2 class="section-title">Your capital, handled seriously</h2>
+          <p
+            style="
+              color: var(--color-text-muted);
+              margin-bottom: var(--space-sm);
+              max-width: 46ch;
+            "
+          >
+            We publish our fees in full, show you exactly what a trade will cost
+            before you place it, and never bury risk behind fine print.
+          </p>
+          <a href="pricing.html" class="link-arrow">View our fee schedule →</a>
+        </div>
+
+        <ul class="trust__badges">
+          <li>Data encrypted in transit &amp; at rest</li>
+          <li>Fees shown before every trade</li>
+          <li>Stocks · Crypto · Forex</li>
+        </ul>
+      </section>
+
+      <div class="candle-divider"></div>
+
+      <section class="markets-preview">
+        <div class="markets-preview__header">
+          <h2 class="section-title">Today's movers</h2>
+          <a href="markets.html" class="link-arrow">Full markets →</a>
+        </div>
+
+        <table class="markets-table" id="movers-table">
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Price</th>
+              <th>24h change</th>
+            </tr>
+          </thead>
+          <tbody id="movers-table-body">
+            <tr>
+              <td
+                colspan="3"
+                class="mono"
+                style="color: var(--color-text-muted)"
+              >
+                Loading market data…
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="cta-band">
+        <h2 class="section-title">Ready to see your first trade through?</h2>
+        <a href="signup.html" class="btn btn--primary btn--lg"
+          >Create free account</a
+        >
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__grid">
+        <div class="site-footer__col">
+          <a href="index.html" class="nav__logo">Trade<span>Sphere</span></a>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem">
+            One platform. Multiple markets.
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            PRODUCT
+          </p>
+          <a href="markets.html">Markets</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            COMPANY
+          </p>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            LEGAL
+          </p>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+
+      <p class="risk-disclaimer">
+        Trading involves risk, including possible loss of principal. Past
+        performance does not guarantee future results. TradeSphere is a
+        demonstration platform and does not execute real trades.
+      </p>
+      <p class="copyright">© 2026 TradeSphere. All rights reserved.</p>
+    </footer>
+
+    <script src="js/utils.js" type="module"></script>
+    <script src="js/ui/theme.js" type="module"></script>
+    <script src="js/ui/nav.js" type="module"></script>
+    <script src="js/ui/ticker.js" type="module"></script>
+    <script src="js/api/coingecko.js" type="module"></script>
+    <script src="js/api/twelvedata.js" type="module"></script>
+    <script src="js/pages/home.js" type="module"></script>
+  </body>
+</html>

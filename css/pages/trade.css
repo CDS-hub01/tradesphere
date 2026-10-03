@@ -1,0 +1,381 @@
+/* ==========================================================================
+   TRADE PAGE: styles specific to trade.html only.
+   Shared app-shell structure (sidebar, topbar) lives in app-shell.css.
+   ========================================================================== */
+
+.trade-layout {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+}
+
+.asset-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin-bottom: var(--space-sm);
+}
+
+.asset-header__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.asset-header__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--color-surface-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.asset-header__name-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.asset-header__name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.asset-header__symbol {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.asset-switcher {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.asset-switcher:focus-within {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.asset-switcher svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.asset-switcher input {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.asset-switcher input:focus {
+  outline: none;
+}
+
+.asset-switcher input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.asset-switcher__results {
+  display: none;
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  z-index: 20;
+}
+
+.asset-switcher__results.is-open {
+  display: block;
+}
+
+.asset-switcher__result {
+  padding: var(--space-sm) var(--space-md);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.asset-switcher__result:hover {
+  background-color: var(--color-surface-raised);
+}
+
+.asset-switcher__result-symbol {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  margin-right: var(--space-xs);
+}
+
+.asset-switcher__result-name {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+.asset-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.asset-price {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.asset-price-change {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.timeframe-row {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.timeframe-btn {
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.timeframe-btn:hover {
+  color: var(--color-text);
+  background-color: var(--color-surface-raised);
+}
+
+.timeframe-btn.is-active {
+  color: var(--color-accent);
+  background-color: var(--color-surface-raised);
+}
+
+.chart-container {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-placeholder {
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+.order-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  height: fit-content;
+}
+
+/* ---- Quantity stepper: replaces the old plain number input with a
+   tactile -/value/+ row, better touch targets on mobile, and nudges
+   toward valid whole steps rather than a bare typed field. ---- */
+.quantity-stepper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.quantity-stepper__btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: var(--color-bg);
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.quantity-stepper__btn:hover {
+  color: var(--color-accent);
+  background-color: var(--color-surface-raised);
+}
+
+.quantity-stepper input {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  border: none;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  height: 44px;
+  /* Hides the browser's native up/down spinner arrows on the number
+     input, our own -/+ buttons replace that function entirely. */
+  -moz-appearance: textfield;
+}
+
+.quantity-stepper input::-webkit-outer-spin-button,
+.quantity-stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.quantity-stepper input:focus {
+  outline: none;
+}
+
+/* ---- Buy/Sell action buttons: always both visible, side by side,
+   green/red matching the near-universal trading-UI convention. This
+   is a different case from the History page's Buy/Sell badges, which
+   deliberately avoid gain/loss colors since those label a past record.
+   These are live action buttons, not labels, so the convention applies. ---- */
+.order-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-sm);
+  margin: var(--space-md) 0;
+}
+
+.order-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-md) var(--space-sm);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  transition:
+    filter 0.15s ease,
+    transform 0.1s ease;
+}
+
+.order-action-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.order-action-btn:hover {
+  filter: brightness(1.1);
+}
+
+.order-action-btn:active {
+  transform: scale(0.97);
+}
+
+.order-action-btn--buy {
+  background-color: var(--color-gain);
+}
+
+.order-action-btn--sell {
+  background-color: var(--color-loss);
+}
+
+.order-tabs {
+  display: flex;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.order-tab {
+  flex: 1;
+  padding: var(--space-sm);
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.order-tab.is-active {
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.order-summary {
+  background-color: var(--color-bg);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.order-summary__row {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-xs) 0;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.order-summary__row--total {
+  border-top: 1px solid var(--color-border);
+  margin-top: 4px;
+  padding-top: var(--space-sm);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.order-submit {
+  width: 100%;
+}
+
+.order-balance {
+  text-align: center;
+  margin-top: var(--space-sm);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 1024px) {
+  .trade-layout {
+    grid-template-columns: 1fr 320px;
+    align-items: start;
+  }
+
+  .asset-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .asset-switcher {
+    width: 220px;
+  }
+
+  .chart-container {
+    height: 460px;
+  }
+
+  .order-panel {
+    position: sticky;
+    top: calc(var(--space-lg) + 60px);
+  }
+}

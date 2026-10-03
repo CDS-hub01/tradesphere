@@ -1,0 +1,161 @@
+/* ==========================================================================
+   RESET
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* ==========================================================================
+   DESIGN TOKENS
+   ========================================================================== */
+
+/* Dark theme (default brand identity) */
+:root,
+[data-theme="dark"] {
+  --color-bg: #0b0e14;
+  --color-surface: #141924;
+  --color-surface-raised: #1b2230;
+  --color-border: #262e3e;
+
+  --color-text: #edeff3;
+  --color-text-muted: #9aa3b5;
+
+  --color-accent: #d4a73c;
+  --color-accent-hover: #e3ba55;
+
+  --color-gain: #2fbf71;
+  --color-loss: #e1483d;
+
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* Light theme override */
+[data-theme="light"] {
+  --color-bg: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-border: #dde1e8;
+
+  --color-text: #10131a;
+  --color-text-muted: #545c6d;
+
+  --color-accent: #a97b1f;
+  --color-accent-hover: #8c6519;
+
+  --color-gain: #1f9d58;
+  --color-loss: #c93b30;
+
+  --shadow-card: 0 8px 24px rgba(16, 19, 26, 0.08);
+}
+
+:root {
+  /* Type */
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Spacing scale */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* Layout */
+  --content-max: 1180px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+}
+
+/* ==========================================================================
+   BASE TYPOGRAPHY
+   ========================================================================== */
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.section-title {
+  font-size: 1.75rem;
+  margin-bottom: var(--space-lg);
+}
+
+.section-title--center {
+  text-align: center;
+}
+
+/* Visible keyboard focus, kept even without ARIA, since focus rings are
+   plain CSS, not an ARIA concern */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

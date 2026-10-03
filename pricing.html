@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing · TradeSphere</title>
+    <meta
+      name="description"
+      content="Transparent, asset-by-asset pricing for stocks, crypto, and forex. No hidden fees, no account minimum."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/pricing.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav">
+        <a href="index.html" class="nav__logo">Trade<span>Sphere</span></a>
+
+        <div class="nav__menu" id="nav-menu">
+          <nav class="nav__links">
+            <a href="markets.html">Markets</a>
+            <a href="pricing.html" class="is-active">Pricing</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+          </nav>
+
+          <div class="nav__actions">
+            <button type="button" class="theme-toggle" id="theme-toggle">
+              <svg
+                class="theme-toggle__icon theme-toggle__icon--sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="2" x2="12" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="22" />
+                <line x1="4.2" y1="4.2" x2="5.6" y2="5.6" />
+                <line x1="18.4" y1="18.4" x2="19.8" y2="19.8" />
+                <line x1="2" y1="12" x2="4" y2="12" />
+                <line x1="20" y1="12" x2="22" y2="12" />
+                <line x1="4.2" y1="19.8" x2="5.6" y2="18.4" />
+                <line x1="18.4" y1="5.6" x2="19.8" y2="4.2" />
+              </svg>
+              <svg
+                class="theme-toggle__icon theme-toggle__icon--moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                />
+              </svg>
+            </button>
+            <a href="login.html" class="nav__login">Log in</a>
+            <a href="signup.html" class="btn btn--primary">Get started</a>
+          </div>
+        </div>
+
+        <button type="button" class="nav__toggle" id="nav-toggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="pricing-header">
+        <h1 class="pricing-header__title">Simple, transparent pricing</h1>
+        <p class="pricing-header__subtitle">
+          No inactivity fees. No account minimum. No fine print you need a
+          lawyer to read. Here's exactly what trading costs, asset by asset.
+        </p>
+      </section>
+
+      <section class="fee-cards">
+        <article class="fee-card">
+          <p class="fee-card__label mono">STOCKS</p>
+          <p class="fee-card__headline">$0<span>/ trade</span></p>
+          <ul class="fee-card__list">
+            <li>$0 commission on all US-listed stocks &amp; ETFs</li>
+            <li>1% conversion fee on non-USD trades</li>
+            <li>No per-share or per-contract fee</li>
+          </ul>
+        </article>
+
+        <article class="fee-card fee-card--accent">
+          <p class="fee-card__label mono">CRYPTO</p>
+          <p class="fee-card__headline">0.25%<span>maker</span></p>
+          <ul class="fee-card__list">
+            <li>0.25% maker fee, 0.40% taker fee</li>
+            <li>Network fee passed through at cost on withdrawal</li>
+            <li>No fee on deposits</li>
+          </ul>
+        </article>
+
+        <article class="fee-card">
+          <p class="fee-card__label mono">FOREX</p>
+          <p class="fee-card__headline">0.8<span>pips from</span></p>
+          <ul class="fee-card__list">
+            <li>Spread-based, no separate commission</li>
+            <li>Spreads from 0.8 pips on major pairs</li>
+            <li>No overnight fee on positions closed same-day</li>
+          </ul>
+        </article>
+      </section>
+
+      <div class="candle-divider"></div>
+
+      <section class="account-fees">
+        <h2 class="section-title">Account fees</h2>
+
+        <div class="account-fees__grid">
+          <div class="account-fees__item">
+            <span class="account-fees__label">Account minimum</span>
+            <span class="account-fees__value mono">$0</span>
+          </div>
+          <div class="account-fees__item">
+            <span class="account-fees__label">Inactivity fee</span>
+            <span class="account-fees__value mono">$0</span>
+          </div>
+          <div class="account-fees__item">
+            <span class="account-fees__label">ACH deposit</span>
+            <span class="account-fees__value mono">$0</span>
+          </div>
+          <div class="account-fees__item">
+            <span class="account-fees__label">Domestic withdrawal</span>
+            <span class="account-fees__value mono">$0</span>
+          </div>
+          <div class="account-fees__item">
+            <span class="account-fees__label">International wire</span>
+            <span class="account-fees__value mono">$25</span>
+          </div>
+          <div class="account-fees__item">
+            <span class="account-fees__label">Account closure</span>
+            <span class="account-fees__value mono">$0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="honesty-note">
+        <p class="honesty-note__eyebrow mono">HOW WE ACTUALLY MAKE MONEY</p>
+        <p class="honesty-note__text">
+          No broker is free to run. Anyone claiming otherwise is hiding the cost
+          somewhere. We make money from the small maker/taker spread on crypto
+          trades, the spread built into forex pricing, and interest on
+          uninvested cash balances. We don't charge for the things that quietly
+          drain beginner accounts elsewhere: no inactivity fee, no paper
+          statement fee, no minimum balance penalty.
+        </p>
+      </section>
+
+      <section class="cta-band">
+        <h2 class="section-title">
+          Know the cost before you trade. Every time.
+        </h2>
+        <a href="signup.html" class="btn btn--primary btn--lg"
+          >Create free account</a
+        >
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__grid">
+        <div class="site-footer__col">
+          <a href="index.html" class="nav__logo">Trade<span>Sphere</span></a>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem">
+            One platform. Multiple markets.
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            PRODUCT
+          </p>
+          <a href="markets.html">Markets</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            COMPANY
+          </p>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            LEGAL
+          </p>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+
+      <p class="risk-disclaimer">
+        Trading involves risk, including possible loss of principal. Past
+        performance does not guarantee future results. TradeSphere is a
+        demonstration platform and does not execute real trades.
+      </p>
+      <p class="copyright">© 2026 TradeSphere. All rights reserved.</p>
+    </footer>
+
+    <script src="js/utils.js" type="module"></script>
+    <script src="js/ui/theme.js" type="module"></script>
+    <script src="js/ui/nav.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact · TradeSphere</title>
+    <meta
+      name="description"
+      content="Get in touch with TradeSphere support: live chat, email, or the form below."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/contact.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="nav">
+        <a href="index.html" class="nav__logo">Trade<span>Sphere</span></a>
+
+        <div class="nav__menu" id="nav-menu">
+          <nav class="nav__links">
+            <a href="markets.html">Markets</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" class="is-active">Contact</a>
+          </nav>
+
+          <div class="nav__actions">
+            <button type="button" class="theme-toggle" id="theme-toggle">
+              <svg
+                class="theme-toggle__icon theme-toggle__icon--sun"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              >
+                <circle cx="12" cy="12" r="4" />
+                <line x1="12" y1="2" x2="12" y2="4" />
+                <line x1="12" y1="20" x2="12" y2="22" />
+                <line x1="4.2" y1="4.2" x2="5.6" y2="5.6" />
+                <line x1="18.4" y1="18.4" x2="19.8" y2="19.8" />
+                <line x1="2" y1="12" x2="4" y2="12" />
+                <line x1="20" y1="12" x2="22" y2="12" />
+                <line x1="4.2" y1="19.8" x2="5.6" y2="18.4" />
+                <line x1="18.4" y1="5.6" x2="19.8" y2="4.2" />
+              </svg>
+              <svg
+                class="theme-toggle__icon theme-toggle__icon--moon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+                />
+              </svg>
+            </button>
+            <a href="login.html" class="nav__login">Log in</a>
+            <a href="signup.html" class="btn btn--primary">Get started</a>
+          </div>
+        </div>
+
+        <button type="button" class="nav__toggle" id="nav-toggle">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="contact-split">
+        <div class="contact-intro">
+          <h1 class="contact-intro__title">
+            Talk to a real person, not a chatbot maze.
+          </h1>
+          <p class="contact-intro__text">
+            Pick whichever channel is fastest for you. We read every message
+            that comes through this form personally.
+          </p>
+
+          <ul class="contact-channels">
+            <li class="contact-channel">
+              <span class="contact-channel__label">Email support</span>
+              <span class="contact-channel__value mono"
+                >support@tradesphere.demo</span
+              >
+              <span class="contact-channel__meta"
+                >Replies within 1 business day</span
+              >
+            </li>
+            <li class="contact-channel">
+              <span class="contact-channel__label">Live chat</span>
+              <span class="contact-channel__value">In-app, weekdays</span>
+              <span class="contact-channel__meta">9:00 AM – 6:00 PM WAT</span>
+            </li>
+            <li class="contact-channel">
+              <span class="contact-channel__label">Partnerships</span>
+              <span class="contact-channel__value mono"
+                >partners@tradesphere.demo</span
+              >
+              <span class="contact-channel__meta"
+                >For integrations &amp; press</span
+              >
+            </li>
+          </ul>
+        </div>
+
+        <div class="contact-form-card">
+          <form id="contact-form" novalidate>
+            <div class="form-field">
+              <label for="contact-name">Full name</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                placeholder="Your name"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-email">Email address</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="contact-subject">Subject</label>
+              <select id="contact-subject" name="subject" required>
+                <option value="" disabled selected>Choose a topic</option>
+                <option value="account">Account &amp; login</option>
+                <option value="trading">Trading &amp; fees</option>
+                <option value="technical">Technical issue</option>
+                <option value="partnership">Partnership</option>
+                <option value="other">Something else</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="contact-message">Message</label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="5"
+                placeholder="How can we help?"
+                required
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn btn--primary btn--lg contact-form__submit"
+            >
+              Send message
+            </button>
+
+            <p class="contact-form__note">
+              This is a front-end demo. Messages aren't actually sent yet.
+            </p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-footer__grid">
+        <div class="site-footer__col">
+          <a href="index.html" class="nav__logo">Trade<span>Sphere</span></a>
+          <p style="color: var(--color-text-muted); font-size: 0.9rem">
+            One platform. Multiple markets.
+          </p>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            PRODUCT
+          </p>
+          <a href="markets.html">Markets</a>
+          <a href="pricing.html">Pricing</a>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            COMPANY
+          </p>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+
+        <div class="site-footer__col">
+          <p
+            class="mono"
+            style="
+              font-size: 0.8rem;
+              color: var(--color-text-muted);
+              letter-spacing: 0.05em;
+            "
+          >
+            LEGAL
+          </p>
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+        </div>
+      </div>
+
+      <p class="risk-disclaimer">
+        Trading involves risk, including possible loss of principal. Past
+        performance does not guarantee future results. TradeSphere is a
+        demonstration platform and does not execute real trades.
+      </p>
+      <p class="copyright">© 2026 TradeSphere. All rights reserved.</p>
+    </footer>
+
+    <script src="js/utils.js" type="module"></script>
+    <script src="js/ui/theme.js" type="module"></script>
+    <script src="js/ui/nav.js" type="module"></script>
+    <script src="js/pages/contact.js" type="module"></script>
+  </body>
+</html>

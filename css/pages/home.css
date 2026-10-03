@@ -1,0 +1,31 @@
+/* ==========================================================================
+   HOME PAGE: styles specific to index.html only.
+   Shared components (buttons, cards, nav) stay in components.css;
+   this file is only for things unique to this one page's layout or state.
+   ========================================================================== */
+
+/* Skeleton shimmer while live prices are still loading, before
+   js/pages/home.js replaces these placeholder nodes with real data. */
+.ticker-item,
+.markets-table td[colspan] {
+  animation: shimmer 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-item,
+  .markets-table td[colspan] {
+    animation: none;
+  }
+}

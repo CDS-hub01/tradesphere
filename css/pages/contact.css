@@ -1,0 +1,93 @@
+/* ==========================================================================
+   CONTACT PAGE: styles specific to contact.html only.
+   ========================================================================== */
+
+.contact-split {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-md);
+  display: grid;
+  gap: var(--space-xl);
+}
+
+/* ---- Left: intro + channels ---- */
+.contact-intro__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: var(--space-sm);
+  max-width: 18ch;
+}
+
+.contact-intro__text {
+  color: var(--color-text-muted);
+  line-height: 1.6;
+  max-width: 46ch;
+  margin-bottom: var(--space-lg);
+}
+
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.contact-channel {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-channel:last-child {
+  border-bottom: none;
+}
+
+.contact-channel__label {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  letter-spacing: 0.03em;
+}
+
+.contact-channel__value {
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.contact-channel__meta {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* ---- Right: form card ---- */
+.contact-form-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
+
+.contact-form__submit {
+  width: 100%;
+  margin-top: var(--space-xs);
+}
+
+.contact-form__note {
+  margin-top: var(--space-sm);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .contact-split {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .contact-intro__title {
+    font-size: 2.5rem;
+  }
+}

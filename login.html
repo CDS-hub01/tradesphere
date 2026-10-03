@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log in · TradeSphere</title>
+    <meta name="description" content="Log in to your TradeSphere account." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/pages/auth.css" />
+  </head>
+  <body class="auth-body">
+    <main class="auth-shell">
+      <a href="index.html" class="nav__logo auth-shell__logo"
+        >Trade<span>Sphere</span></a
+      >
+
+      <div class="auth-card">
+        <h1 class="auth-card__title">Welcome back</h1>
+        <p class="auth-card__subtitle">
+          Log in to see your portfolio and live markets.
+        </p>
+
+        <button type="button" class="google-btn" id="google-signin-btn">
+          <svg viewBox="0 0 24 24" width="18" height="18">
+            <path
+              fill="#4285F4"
+              d="M23.52 12.27c0-.85-.08-1.67-.22-2.45H12v4.64h6.46c-.28 1.5-1.13 2.78-2.4 3.63v3.02h3.88c2.27-2.09 3.58-5.17 3.58-8.84z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 24c3.24 0 5.95-1.08 7.93-2.9l-3.88-3.02c-1.07.72-2.45 1.15-4.05 1.15-3.11 0-5.75-2.1-6.69-4.93H1.3v3.11C3.27 21.3 7.3 24 12 24z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.31 14.3c-.24-.72-.38-1.48-.38-2.3s.14-1.58.38-2.3V6.59H1.3A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.3 5.41l4.01-3.11z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 4.77c1.76 0 3.34.6 4.58 1.78l3.44-3.44C17.94 1.19 15.24 0 12 0 7.3 0 3.27 2.7 1.3 6.59l4.01 3.11C6.25 6.87 8.89 4.77 12 4.77z"
+            />
+          </svg>
+          Continue with Google
+        </button>
+
+        <div class="auth-divider"><span>or</span></div>
+
+        <form id="login-form" novalidate>
+          <div class="form-field">
+            <label for="login-email">Email address</label>
+            <input
+              type="email"
+              id="login-email"
+              name="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <div class="form-field__label-row">
+              <label for="login-password">Password</label>
+              <a href="#" class="auth-forgot-link">Forgot password?</a>
+            </div>
+
+            <div class="password-field">
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                required
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-target="login-password"
+              >
+                <svg
+                  class="password-toggle__icon password-toggle__icon--show"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg
+                  class="password-toggle__icon password-toggle__icon--hide"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.6 21.6 0 0 1 5.06-5.94M9.9 4.24A10.94 10.94 0 0 1 12 5c7 0 11 7 11 7a21.6 21.6 0 0 1-2.42 3.36M14.12 14.12a3 3 0 1 1-4.24-4.24"
+                  />
+                  <line x1="1" y1="1" x2="23" y2="23" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn--primary btn--lg auth-submit">
+            Log in
+          </button>
+
+          <p class="auth-switch">
+            Don't have an account? <a href="signup.html">Create one</a>
+          </p>
+        </form>
+      </div>
+    </main>
+
+    <footer class="auth-footer">
+      <p class="risk-disclaimer">
+        TradeSphere is a demonstration platform and does not execute real
+        trades.
+      </p>
+      <p class="copyright">© 2026 TradeSphere. All rights reserved.</p>
+    </footer>
+
+    <script src="js/utils.js" type="module"></script>
+    <script src="js/ui/theme.js" type="module"></script>
+    <script src="js/pages/auth.js" type="module"></script>
+  </body>
+</html>

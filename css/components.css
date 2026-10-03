@@ -1,0 +1,414 @@
+/* ==========================================================================
+   LOGO
+   ========================================================================== */
+.nav__logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.nav__logo span {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.btn--primary {
+  background-color: var(--color-accent);
+  color: #0b0e14;
+}
+
+.btn--primary:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.btn--ghost {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--ghost:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.btn--lg {
+  padding: 0.85rem 1.75rem;
+  font-size: 1rem;
+}
+
+.nav__login {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.nav__login:hover {
+  color: var(--color-text);
+}
+
+/* ---- Nav links: default state inherits plain text color from the
+   base reset, so hover/active feedback needs to be explicit here. ---- */
+.nav__links a {
+  font-weight: 500;
+  color: var(--color-text-muted);
+  transition: color 0.15s ease;
+}
+
+.nav__links a:hover {
+  color: var(--color-text);
+}
+
+.nav__links a.is-active {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   THEME TOGGLE
+   Two SVG icons live in the button at all times; CSS shows only the one
+   relevant to the *current* theme, clicking it (via ui/theme.js, built
+   later) switches the [data-theme] attribute, which flips which icon shows.
+   Showing "sun" while dark is active reads as "tap to brighten it".
+   ========================================================================== */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text);
+  transition:
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.theme-toggle__icon {
+  width: 18px;
+  height: 18px;
+}
+
+.theme-toggle__icon--moon {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__icon--sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__icon--moon {
+  display: block;
+}
+
+/* ==========================================================================
+   TICKER STRIP
+   ========================================================================== */
+.ticker-strip {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  white-space: nowrap;
+}
+
+.ticker-strip__track {
+  display: inline-flex;
+  gap: var(--space-xl);
+  padding: 0.6rem var(--space-md);
+  animation: ticker-scroll 30s linear infinite;
+}
+
+.ticker-item {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.ticker-item strong {
+  color: var(--color-text);
+}
+
+.up {
+  color: var(--color-gain);
+  font-style: normal;
+}
+
+.down {
+  color: var(--color-loss);
+  font-style: normal;
+}
+
+@keyframes ticker-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ==========================================================================
+   CANDLESTICK DIVIDER, signature element
+   ========================================================================== */
+.candle-divider {
+  height: 32px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='32' viewBox='0 0 60 32'%3E%3Cline x1='10' y1='4' x2='10' y2='28' stroke='%232FBF71' stroke-width='1'/%3E%3Crect x='7' y='10' width='6' height='12' fill='%232FBF71'/%3E%3Cline x1='30' y1='2' x2='30' y2='30' stroke='%23E1483D' stroke-width='1'/%3E%3Crect x='27' y='8' width='6' height='18' fill='%23E1483D'/%3E%3Cline x1='50' y1='6' x2='50' y2='24' stroke='%232FBF71' stroke-width='1'/%3E%3Crect x='47' y='12' width='6' height='8' fill='%232FBF71'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  opacity: 0.6;
+}
+
+.candle-divider--reverse {
+  transform: scaleX(-1);
+}
+
+/* ==========================================================================
+   VALUE CARDS
+   ========================================================================== */
+.value-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+}
+
+.value-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: var(--space-xs);
+}
+
+.value-card p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   TRUST BADGES
+   ========================================================================== */
+.trust__badges li {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   MARKETS TABLE
+   ========================================================================== */
+.markets-table {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.markets-table th,
+.markets-table td {
+  text-align: left;
+  padding: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.markets-table th {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.markets-table tr:last-child td {
+  border-bottom: none;
+}
+
+.markets-table__loading {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: var(--space-lg) 0;
+}
+
+/* ---- Horizontal scroll wrapper + full-width table modifier.
+   Shared between markets.html and history.html. ---- */
+.markets-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.markets-table--full {
+  min-width: 720px;
+}
+
+.markets-table--full th,
+.markets-table--full td {
+  padding: var(--space-sm) var(--space-md);
+  white-space: nowrap;
+}
+
+/* ---- Watchlist star: shared between markets.html and trade.html ---- */
+.watchlist-star {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  border-radius: 50%;
+  transition: color 0.15s ease;
+}
+
+.watchlist-star:hover {
+  color: var(--color-accent);
+}
+
+.watchlist-star svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Filled state: toggled by js/pages/markets.js when a user favorites
+   an asset; defined now so the visual is ready ahead of the JS phase. */
+.watchlist-star.is-active {
+  color: var(--color-accent);
+}
+
+.watchlist-star.is-active svg {
+  fill: currentColor;
+}
+
+.ticker-symbol {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-left: 0.4rem;
+}
+
+.link-arrow {
+  color: var(--color-accent);
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.link-arrow:hover {
+  color: var(--color-accent-hover);
+}
+
+/* ==========================================================================
+   FORM FIELDS
+   Shared across every form on the site: Contact, Login, Signup, and
+   later Trade. Defined once here so a styling change (e.g. border radius,
+   focus color) only ever needs to happen in one place.
+   ========================================================================== */
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.form-field label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  width: 100%;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.form-field select {
+  appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-text-muted) 50%),
+    linear-gradient(135deg, var(--color-text-muted) 50%, transparent 50%);
+  background-position:
+    calc(100% - 20px) calc(1.1em),
+    calc(100% - 15px) calc(1.1em);
+  background-size:
+    5px 5px,
+    5px 5px;
+  background-repeat: no-repeat;
+}
+
+.toast-container {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.toast {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+  max-width: 320px;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast--success {
+  border-left-color: var(--color-gain);
+}
+
+.toast--error {
+  border-left-color: var(--color-loss);
+}

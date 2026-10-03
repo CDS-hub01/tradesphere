@@ -1,0 +1,242 @@
+/* ==========================================================================
+   MARKETS PAGE: styles specific to markets.html only.
+   ========================================================================== */
+
+/* ---- Page header: deliberately different treatment than the Home hero
+   (small mono eyebrow + large serif title, search sitting opposite it)
+   so no two pages share the exact same heading pattern. ---- */
+.markets-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl) var(--space-md) var(--space-md);
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.markets-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.markets-header__eyebrow {
+  color: var(--color-accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+.markets-header__title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.75rem;
+}
+
+.markets-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-muted);
+}
+
+.markets-search:focus-within {
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.markets-search svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.markets-search input {
+  background: none;
+  border: none;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  width: 100%;
+}
+
+.markets-search input:focus {
+  outline: none;
+}
+
+.markets-search input::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* ---- Tabs ---- */
+.market-tabs {
+  display: flex;
+  gap: var(--space-sm);
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 0 var(--space-md) var(--space-md);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.market-tabs__item {
+  padding: var(--space-sm) var(--space-md);
+  color: var(--color-text-muted);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  transform: translateY(1px);
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.market-tabs__item:hover {
+  color: var(--color-text);
+}
+
+.market-tabs__item.is-active {
+  color: var(--color-accent);
+  border-bottom-color: var(--color-accent);
+}
+
+/* ---- Table section ---- */
+.markets-table-section {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+/* Horizontal scroll on narrow screens, keeps every data point
+   reachable instead of silently dropping it. */
+/* .markets-table-scroll and base .markets-table--full moved to
+   components.css since history.html reuses them too. Sortable-header
+   styling below stays here since History's table isn't sortable. */
+
+/* ---- Sortable column headers (visual affordance only, actual
+   sorting logic is wired in js/pages/markets.js) ---- */
+.markets-table--full th.is-sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.markets-table--full th.is-sortable:hover {
+  color: var(--color-text);
+}
+
+.sort-icon {
+  width: 12px;
+  height: 12px;
+  margin-left: 4px;
+  vertical-align: middle;
+  opacity: 0.5;
+}
+
+/* ---- Watchlist star ---- */
+.markets-table__star-col {
+  width: 40px;
+}
+
+/* .watchlist-star moved to components.css since it's shared with
+   trade.html too, not markets.html-only. */
+
+.asset-row {
+  transition: background-color 0.1s ease;
+}
+
+.asset-row:hover {
+  background-color: var(--color-surface-raised);
+  cursor: pointer;
+}
+
+.asset-row__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.asset-row__icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--color-surface-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  flex-shrink: 0;
+}
+
+.asset-row__name > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.asset-row__label {
+  font-weight: 500;
+}
+
+.asset-row__symbol {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.asset-row__change {
+  font-weight: 500;
+}
+
+.asset-row__change.is-up {
+  color: var(--color-gain);
+}
+
+.asset-row__change.is-down {
+  color: var(--color-loss);
+}
+
+/* ---- Sparkline ---- */
+.markets-table__sparkline-col {
+  width: 120px;
+}
+
+/* Hook for js/pages/markets.js. Market cap is only meaningful for
+   crypto, so this column gets hidden/blanked when Stocks or Forex
+   tabs are active. No styling needed here beyond existing as a target. */
+.markets-table__cap-col {
+}
+
+.sparkline {
+  width: 100px;
+  height: 32px;
+}
+
+.sparkline polyline {
+  fill: none;
+  stroke: var(--color-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* .markets-table__loading moved to components.css since it's shared
+   with dashboard.html's holdings table too, not markets.html-only. */
+
+/* Sparkline column stays visible at all sizes. The table scrolls
+   horizontally instead of dropping columns on narrow screens. */
+
+@media (min-width: 768px) {
+  .markets-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+
+  .markets-header__title {
+    font-size: 2.75rem;
+  }
+
+  .markets-search {
+    width: 280px;
+  }
+}
