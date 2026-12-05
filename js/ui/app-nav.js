@@ -1,61 +1,6 @@
-// app-nav.js
-// Handles the sidebar drawer for the logged-in app pages (Dashboard,
-// Trade, History). Uses the overlay pattern, unlike the public site's
-// click-outside-to-close hamburger in nav.js, since this is the "web
-// app" section where an overlay is the expected, standard behavior.
-// Also wires up the sidebar's Log out link.
-
-import { logout } from "../state/auth.js";
-
-const initSidebar = () => {
-  const toggleButton = document.getElementById("sidebar-toggle");
-  const sidebar = document.getElementById("app-sidebar");
-  const overlay = document.getElementById("sidebar-overlay");
-
-  if (!toggleButton || !sidebar || !overlay) {
-    return;
-  }
-
-  const openSidebar = () => {
-    sidebar.classList.add("is-open");
-    overlay.classList.add("is-open");
-  };
-
-  const closeSidebar = () => {
-    sidebar.classList.remove("is-open");
-    overlay.classList.remove("is-open");
-  };
-
-  toggleButton.addEventListener("click", () => {
-    sidebar.classList.contains("is-open") ? closeSidebar() : openSidebar();
-  });
-
-  overlay.addEventListener("click", closeSidebar);
-
-  const navLinks = sidebar.querySelectorAll(".app-nav__link");
-
-  navLinks.forEach((link) => {
-    link.addEventListener("click", closeSidebar);
-  });
-};
-
-// Wires up the sidebar's "Log out" link: clears the logged-in flag,
-// then redirects to login.html rather than the public homepage, since
-// someone logging out should land somewhere they can log back in easily.
-const initLogoutLink = () => {
-  const logoutLink = document.getElementById("logout-link");
-
-  if (!logoutLink) {
-    return;
-  }
-
-  logoutLink.addEventListener("click", (event) => {
-    event.preventDefault();
-
-    logout();
-    window.location.href = "login.html";
-  });
-};
-
-initSidebar();
-initLogoutLink();
+// Logged-in app sidebar, dynamic profile identity, and demo logout.
+import {getCurrentUser,getUserInitials,logout} from "../state/auth.js";
+const initSidebar=()=>{const toggle=document.getElementById("sidebar-toggle"),sidebar=document.getElementById("app-sidebar"),overlay=document.getElementById("sidebar-overlay");if(!toggle||!sidebar||!overlay)return;const close=()=>{sidebar.classList.remove("is-open");overlay.classList.remove("is-open");};const open=()=>{sidebar.classList.add("is-open");overlay.classList.add("is-open");};toggle.addEventListener("click",()=>sidebar.classList.contains("is-open")?close():open());overlay.addEventListener("click",close);sidebar.querySelectorAll(".app-nav__link").forEach(link=>link.addEventListener("click",close));};
+const initProfile=()=>{const avatar=document.querySelector(".app-user-avatar"),right=document.querySelector(".app-topbar__right"),user=getCurrentUser();if(!avatar||!right||!user)return;avatar.textContent=getUserInitials(user);avatar.title=user.name;let link=avatar.closest("a");if(!link){link=document.createElement("a");link.className="app-user-profile";link.href="settings.html";link.title="Open profile";avatar.replaceWith(link);link.append(avatar);}if(!link.querySelector(".app-user-name")){const name=document.createElement("span");name.className="app-user-name";name.textContent=user.name;link.append(name);}if(!document.getElementById("app-profile-nav-style")){const style=document.createElement("style");style.id="app-profile-nav-style";style.textContent=".app-user-profile{display:flex;align-items:center;gap:var(--space-sm);color:var(--color-text);text-decoration:none}.app-user-name{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem;font-weight:500}@media(max-width:520px){.app-user-name{display:none}}";document.head.append(style);}};
+const initLogout=()=>{const link=document.getElementById("logout-link");if(link)link.addEventListener("click",event=>{event.preventDefault();logout();window.location.href="login.html";});};
+initSidebar();initProfile();initLogout();
