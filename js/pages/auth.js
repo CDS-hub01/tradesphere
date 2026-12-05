@@ -1,81 +1,106 @@
-// auth.js
-// Handles both login.html and signup.html, since they share the same
-// shell. No real backend exists, so a "successful" submission just
-// means the form was valid, then redirects straight into the dashboard.
-// The Google button is a visual-only placeholder, honestly flagged via
-// a toast, see the "Continue with Google" write-up for why.
-
+// Demo signup and login. Passwords are checked only in memory.
 import { showToast } from "../ui/toast.js";
-import { login } from "../state/auth.js";
+import {
+  createDemoUser,
+  getDemoUserByEmail,
+  login,
+} from "../state/auth.js";
+
+const normalizeEmail = (value) => String(value || "").trim().toLowerCase();
 
 const initPasswordToggles = () => {
-  const toggles = document.querySelectorAll(".password-toggle");
-
-  toggles.forEach((toggle) => {
+  document.querySelectorAll(".password-toggle").forEach((toggle) => {
     toggle.addEventListener("click", () => {
-      const targetId = toggle.dataset.target;
-      const input = document.getElementById(targetId);
+      const input = document.getElementById(toggle.dataset.target);
 
-      if (!input) {
-        return;
-      }
+      if (!input) return;
 
-      const isCurrentlyHidden = input.type === "password";
-
-      input.type = isCurrentlyHidden ? "text" : "password";
-      toggle.classList.toggle("is-visible", isCurrentlyHidden);
+      const shouldReveal = input.type === "password";
+      input.type = shouldReveal ? "text" : "password";
+      toggle.classList.toggle("is-visible", shouldReveal);
     });
   });
 };
 
 const initGoogleButton = () => {
-  const googleBtn = document.getElementById("google-signin-btn");
+  const button = document.getElementById("google-signin-btn");
 
-  if (!googleBtn) {
-    return;
-  }
-
-  googleBtn.addEventListener("click", () => {
-    showToast(
-      "Google sign-in isn't connected yet, this is a demo button.",
-      "error",
-    );
+  button?.addEventListener("click", () => {
+    showToast("Google sign-in is a visual demo and is not connected.", "error");
   });
 };
 
-const handleLoginSubmit = (event) => {
+const handleLogin = (event) => {
   event.preventDefault();
 
-  const form = event.target;
-
+  const form = event.currentTarget;
   if (!form.checkValidity()) {
-    showToast("Please fill in all required fields.", "error");
+    form.reportValidity();
     return;
   }
 
-  login();
+  const email = normalizeEmail(
+    document.getElementById("login-email").value,
+  );
+
+  // Demo login creates a local profile when this email is new.
+  let user = getDemoUserByEmail(email);
+
+  if (!user) {
+    const name = email
+      .split("@")[0]
+      .replace(/[._-]+/g, " ")
+      .replace(/\b\w/g, (character) => character.toUpperCase());
+
+    user = createDemoUser({
+      name: name || "TradeSphere User",
+      email,
+    });
+  }
+
+  if (!user || !login(user)) {
+    showToast("Could not open the demo profile. Check browser storage.", "error");
+    return;
+  }
+
   window.location.href = "dashboard.html";
 };
 
-const handleSignupSubmit = (event) => {
+const handleSignup = (event) => {
   event.preventDefault();
 
-  const form = event.target;
-
+  const form = event.currentTarget;
   if (!form.checkValidity()) {
-    showToast("Please fill in all required fields.", "error");
+    form.reportValidity();
     return;
   }
 
+  const name = document.getElementById("signup-name").value.trim();
+  const email = normalizeEmail(
+    document.getElementById("signup-email").value,
+  );
   const password = document.getElementById("signup-password").value;
-  const confirmPassword = document.getElementById("signup-confirm").value;
+  const confirmation = document.getElementById("signup-confirm").value;
 
-  if (password !== confirmPassword) {
+  if (password !== confirmation) {
     showToast("Passwords do not match.", "error");
     return;
   }
 
-  login();
+  if (getDemoUserByEmail(email)) {
+    showToast("A demo profile already exists for this email. Please log in.", "error");
+    return;
+  }
+
+  const user = createDemoUser({ name, email });
+
+  if (!user || !login(user)) {
+    showToast("Could not create the demo profile. Check browser storage.", "error");
+    return;
+  }
+
+  // Password values are never sent to storage.
+  form.reset();
   window.location.href = "dashboard.html";
 };
 
@@ -83,16 +108,13 @@ const init = () => {
   initPasswordToggles();
   initGoogleButton();
 
-  const loginForm = document.getElementById("login-form");
-  const signupForm = document.getElementById("signup-form");
+  document
+    .getElementById("login-form")
+    ?.addEventListener("submit", handleLogin);
 
-  if (loginForm) {
-    loginForm.addEventListener("submit", handleLoginSubmit);
-  }
-
-  if (signupForm) {
-    signupForm.addEventListener("submit", handleSignupSubmit);
-  }
+  document
+    .getElementById("signup-form")
+    ?.addEventListener("submit", handleSignup);
 };
 
 init();
