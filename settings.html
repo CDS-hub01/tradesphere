@@ -1,18 +1,104 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-<head>
-<meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Profile · TradeSphere</title><meta name="description" content="Your TradeSphere demo profile."/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/base.css"/><link rel="stylesheet" href="css/components.css"/><link rel="stylesheet" href="css/app-shell.css"/><link rel="stylesheet" href="css/pages/settings.css"/>
-</head>
-<body>
-<div class="app-shell"><div class="app-sidebar-overlay" id="sidebar-overlay"></div>
-<aside class="app-sidebar" id="app-sidebar"><a href="index.html" class="nav__logo app-sidebar__logo">Trade<span>Sphere</span></a>
-<nav class="app-nav"><a href="dashboard.html" class="app-nav__link">Dashboard</a><a href="trade.html" class="app-nav__link">Trade</a><a href="history.html" class="app-nav__link">History</a><a href="markets.html" class="app-nav__link">Markets</a><a href="settings.html" class="app-nav__link is-active">Profile</a></nav>
-<div class="app-sidebar__footer"><button type="button" class="theme-toggle" id="theme-toggle">Theme</button><a href="login.html" class="app-nav__link" id="logout-link">Log out</a></div></aside>
-<div class="app-main"><header class="app-topbar"><div class="app-topbar__left"><button type="button" class="app-sidebar-toggle" id="sidebar-toggle"><span></span></button><h1 class="app-topbar__title">Profile</h1></div><div class="app-topbar__right"><a class="app-user-profile" href="settings.html"><span class="app-user-avatar" id="app-user-avatar">U</span><span class="app-user-name" id="app-user-name"></span></a></div></header>
-<main class="app-content"><section class="settings-page"><p class="settings-eyebrow mono">ACCOUNT PROFILE</p><h2 class="settings-title">Your profile</h2><div class="settings-card"><div class="settings-card__identity"><span class="settings-card__avatar" id="profile-initials">U</span><div><h3 class="settings-card__name" id="profile-name">Loading profile...</h3><p class="settings-card__email" id="profile-email"></p></div></div><p class="settings-demo-note">Frontend demonstration profile only. Details are stored in this browser. Passwords are not stored. This is not secure account authentication.</p></div></section></main></div></div>
-<script src="js/ui/theme.js" type="module"></script><script src="js/ui/app-nav.js" type="module"></script><script src="js/pages/settings.js" type="module"></script>
-</body></html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile · TradeSphere</title>
+    <meta name="description" content="Your TradeSphere demo profile." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/app-shell.css" />
+    <link rel="stylesheet" href="css/pages/settings.css" />
+  </head>
+
+  <body>
+    <div class="app-shell">
+      <div class="app-sidebar-overlay" id="sidebar-overlay"></div>
+
+      <aside class="app-sidebar" id="app-sidebar">
+        <a href="index.html" class="nav__logo app-sidebar__logo">
+          Trade<span>Sphere</span>
+        </a>
+
+        <nav class="app-nav">
+          <a href="dashboard.html" class="app-nav__link">Dashboard</a>
+          <a href="trade.html" class="app-nav__link">Trade</a>
+          <a href="history.html" class="app-nav__link">History</a>
+          <a href="markets.html" class="app-nav__link">Markets</a>
+          <a href="settings.html" class="app-nav__link is-active">Profile</a>
+        </nav>
+
+        <div class="app-sidebar__footer">
+          <button type="button" class="theme-toggle" id="theme-toggle">
+            Theme
+          </button>
+          <a href="login.html" class="app-nav__link" id="logout-link">
+            Log out
+          </a>
+        </div>
+      </aside>
+
+      <div class="app-main">
+        <header class="app-topbar">
+          <div class="app-topbar__left">
+            <button
+              type="button"
+              class="app-sidebar-toggle"
+              id="sidebar-toggle"
+            >
+              <span></span>
+            </button>
+            <h1 class="app-topbar__title">Profile</h1>
+          </div>
+
+          <div class="app-topbar__right">
+            <a class="app-user-profile" href="settings.html">
+              <span class="app-user-avatar" id="app-user-avatar">U</span>
+              <span class="app-user-name" id="app-user-name"></span>
+            </a>
+          </div>
+        </header>
+
+        <main class="app-content">
+          <section class="settings-page">
+            <p class="settings-eyebrow mono">ACCOUNT PROFILE</p>
+            <h2 class="settings-title">Your profile</h2>
+
+            <div class="settings-card">
+              <div class="settings-card__identity">
+                <span class="settings-card__avatar" id="profile-initials">
+                  U
+                </span>
+
+                <div>
+                  <h3 class="settings-card__name" id="profile-name">
+                    Loading profile...
+                  </h3>
+                  <p class="settings-card__email" id="profile-email"></p>
+                </div>
+              </div>
+
+              <p class="settings-demo-note">
+                Frontend demonstration profile only. Details are stored in
+                this browser. Passwords are not stored. This is not secure
+                account authentication.
+              </p>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <script src="js/ui/theme.js" type="module"></script>
+    <script src="js/ui/app-nav.js" type="module"></script>
+    <script src="js/pages/settings.js" type="module"></script>
+  </body>
+</html>
