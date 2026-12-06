@@ -1,109 +1,149 @@
-# TradeSphere — Simulated Trading Dashboard
+# TradeSphere
 
-TradeSphere is a frontend-only cryptocurrency and market-trading dashboard built with HTML, CSS, and vanilla JavaScript. It provides an interactive environment for exploring market data, managing a demo portfolio, and practising simulated buy and sell transactions.
+TradeSphere is a browser-based market exploration and simulated trading application built with HTML, CSS, and vanilla JavaScript. It brings cryptocurrency, stock, and forex market data into one interface and lets visitors practise buy and sell transactions with a demo portfolio.
 
-**Important:** TradeSphere is a learning and portfolio project. It does not execute real trades, hold funds, or connect to a brokerage or exchange account.
+> **Educational demo only:** TradeSphere does not place real orders, connect to brokerage accounts, or hold funds. All portfolio balances and transactions are simulated.
 
-## Features
+## What you can explore
 
-- **Dashboard overview** — view account balance, portfolio holdings, asset values, and transaction summaries.
-- **Market explorer** — browse market assets, search listings, and view available market information.
-- **Market data integrations** — retrieve cryptocurrency data through CoinGecko and supported financial market data through Twelve Data.
-- **Interactive charts** — view market price data with charting functionality, including candlestick-style visualisation where supported by the selected data.
-- **Simulated trading** — practise demo buy and sell transactions and see portfolio values update.
-- **Portfolio tracking** — review cash balance, holdings, quantities, and average purchase prices.
-- **Transaction history** — review past simulated transactions and use available history filters.
-- **Demo account interface** — explore registration, login, and account settings in the browser.
-- **Theme and responsive interface** — use the dashboard across different screen sizes and switch between light and dark themes.
+- **Marketing pages:** Home, About, Pricing, and Contact.
+- **Market explorer:** Browse cryptocurrency, stock, and forex listings, switch asset classes, and search the loaded market data.
+- **Asset detail and charts:** Open an asset from the markets list, view its quote and historical candles, and switch chart timeframes.
+- **Simulated orders:** Place demo buy and sell orders and see the local portfolio balance and holdings update.
+- **Portfolio dashboard:** Review the demo cash balance, holdings, and portfolio summary.
+- **Transaction history:** Review simulated buy and sell records and filter by transaction type or asset class.
+- **Demo profile flow:** Create a browser-local profile, open a demo session, and view the profile page.
+- **Interface preferences:** Switch between light and dark themes and use the responsive application sidebar.
 
-## Tech Stack
+## Technology
 
-- HTML5
-- CSS3
-- Vanilla JavaScript (ES6+)
-- Fetch API and asynchronous JavaScript
-- CoinGecko API
-- Twelve Data API
-- Browser localStorage
-- JavaScript charting integration
+- HTML5 and CSS3
+- Vanilla JavaScript using ES modules
+- Browser Fetch API with async/await
+- CoinGecko API for cryptocurrency data
+- Twelve Data API for stock and forex quotes and time-series data
+- TradingView Lightweight Charts for candlestick charts
+- Browser `localStorage` for demo profile, session, theme, and portfolio data
 
-## Project Architecture
+## Project structure
 
-The JavaScript is organised into feature-focused modules:
+```text
+TradeSphere/
+├── index.html
+├── about.html
+├── pricing.html
+├── contact.html
+├── login.html
+├── signup.html
+├── dashboard.html
+├── markets.html
+├── trade.html
+├── history.html
+├── settings.html
+├── css/
+│   ├── base.css
+│   ├── layout.css
+│   ├── components.css
+│   ├── app-shell.css
+│   └── pages/
+│       ├── about.css
+│       ├── auth.css
+│       ├── contact.css
+│       ├── dashboard.css
+│       ├── history.css
+│       ├── home.css
+│       ├── markets.css
+│       ├── pricing.css
+│       ├── settings.css
+│       └── trade.css
+└── js/
+    ├── api/
+    │   ├── coingecko.js
+    │   └── twelvedata.js
+    ├── charts/
+    │   └── candlestick.js
+    ├── pages/
+    │   ├── auth.js
+    │   ├── contact.js
+    │   ├── dashboard.js
+    │   ├── history.js
+    │   ├── home.js
+    │   ├── markets.js
+    │   ├── settings.js
+    │   └── trade.js
+    ├── state/
+    │   ├── auth.js
+    │   └── portfolio.js
+    ├── ui/
+    │   ├── app-nav.js
+    │   ├── nav.js
+    │   ├── theme.js
+    │   ├── ticker.js
+    │   └── toast.js
+    └── utils.js
+```
 
-| Directory / file | Responsibility |
-| --- | --- |
-| `js/state/` | Authentication and portfolio state management |
-| `js/pages/` | Page-specific behaviour for dashboard, markets, trading, history, and authentication |
-| `js/api/` | External market-data integrations |
-| `js/charts/` | Chart-related functionality |
-| `js/ui/` | Shared interface behaviour such as navigation, themes, notifications, and ticker elements |
-| `js/utils.js` | Shared utility functions |
+## Run locally
 
-The HTML and CSS provide the page structure and presentation, while JavaScript modules handle application state, market data, chart interactions, and simulated transactions.
-
-## Getting Started
-
-TradeSphere is a browser-based frontend project.
+The project uses browser JavaScript modules, so open it through a local web server rather than relying on a direct `file://` URL.
 
 1. Clone or download this repository.
-2. Open the project folder in your code editor.
-3. Run the main HTML page using a local development server, such as the VS Code Live Server extension.
-4. Open the local address provided by the server in your browser.
+2. Open the project folder in your editor.
+3. Start a local server, for example with the VS Code Live Server extension.
+4. Open the local URL and start at `index.html`.
 
-Some market-data features depend on valid API access and may be limited by provider availability, rate limits, or API configuration.
+The candlestick chart library is loaded from the unpkg CDN. Market pages also require network access to their data providers. If a provider is unavailable, rate-limited, or rejects the request, some market values or charts may not load.
 
-## How Simulated Trading Works
+## How the demo portfolio works
 
-TradeSphere updates a demo portfolio in the browser when a simulated buy or sell action is made. Portfolio information, cash balance, holdings, and transaction records are stored using browser localStorage.
+The portfolio module starts with a simulated **$10,000 USD** cash balance. Buy and sell actions update cash, holdings, average purchase price, and transaction records. The dashboard and history pages read this data from browser storage.
 
-This means the data is local to the browser and device. It is not synchronised to a server or shared securely between devices.
+The current implementation stores the portfolio under one shared `localStorage` key, `tradesphere_portfolio`. It is therefore **not isolated by demo profile**: profiles opened in the same browser can see and change the same portfolio. Data is local to that browser and is not synchronised across devices.
 
-## Current Limitations and Security Notes
+## Demo account behaviour
 
-TradeSphere is intended for frontend development practice and demonstration, not production financial use.
+The sign-up and login screens are interface demonstrations, not real authentication:
 
-- **No real trading:** buy and sell actions are simulations only. No exchange orders or payments are submitted.
-- **No backend or database:** application data is stored in the browser.
-- **Demo authentication only:** the account interface is a frontend demonstration, not production-grade authentication.
-- **Portfolio isolation is not yet complete:** portfolio data currently uses a shared browser storage key rather than a separate data store for each account. Do not use this version to manage private or real financial information.
-- **API key exposure:** the current Twelve Data integration contains an API key in client-side JavaScript. A key embedded in a public frontend can be copied and misused. Revoke or regenerate the exposed key with the provider, and do not publish a replacement key in frontend code. For a production application, route requests through a secured backend or serverless function and keep secrets in server-side environment variables.
-- **External API constraints:** market-data availability, freshness, and request limits depend on the external providers.
+- Demo profile names and email addresses are stored in browser `localStorage`.
+- Sign-up checks the password fields, but the password is not saved or verified later.
+- Login identifies a demo profile by email; it does not authenticate the submitted password. If an email is new, the current login flow creates a local demo profile automatically.
+- Google sign-in is not connected to Google.
+- The active demo session is represented by browser storage flags, not a server-issued session.
 
-Never enter real passwords, payment information, or sensitive financial data into this demo.
+Do not use real passwords, private account details, or sensitive financial information in this project.
 
-## Learning Goals
+## Security and production limitations
 
-This project demonstrates practical frontend development concepts, including:
+TradeSphere is a frontend learning project and is not suitable for real financial activity or production account management.
 
-- Modular JavaScript and separation of concerns.
-- Managing application state in the browser.
-- Working with REST APIs using Fetch and async/await.
-- Rendering dynamic market and portfolio data.
-- Building interactive charts and dashboard interfaces.
-- Handling simulated transactions and transaction history.
-- Persisting demo preferences and data with localStorage.
-- Creating responsive layouts and light/dark themes.
+- **Exposed API credential:** The Twelve Data key is embedded in `js/api/twelvedata.js`. A key shipped to the browser is visible to visitors. Revoke or rotate the exposed key with the provider. Do not replace it with another secret in frontend code. Production API requests should pass through a secured backend or serverless function that stores credentials server-side.
+- **No secure authentication:** There is no backend identity provider, password verification, server-side session, or access-control enforcement. Client-side route checks are only a demo convenience.
+- **Shared portfolio storage:** All demo profiles in the same browser use the same portfolio record. This does not provide account-level data separation.
+- **Browser-only persistence:** Clearing site data or changing browsers/devices can remove or separate the demo data. Browser storage can also be inspected or modified by the person using the browser.
+- **No real financial operations:** Orders are simulated. There are no deposits, withdrawals, payments, exchange orders, or brokerage connections.
+- **External data dependencies:** Quote freshness, coverage, availability, and request limits depend on CoinGecko and Twelve Data.
 
-## Future Improvements
+For a production version, the project would need a backend, secure authentication and authorization, per-user data ownership checks, server-side API credentials, validation on the server, and appropriate financial, legal, and operational safeguards.
 
-Possible next steps include:
+## Learning outcomes
 
-- Isolating portfolio data by authenticated account.
-- Moving API credentials and external requests behind a secure backend or serverless function.
-- Introducing a persistent database and secure authentication.
-- Adding automated tests for portfolio calculations and simulated trades.
-- Improving validation, error handling, and accessibility.
-- Integrating a real trading provider only after appropriate security, compliance, and backend work.
+This project provides practice with:
+
+- Structuring a multi-page frontend with feature-based JavaScript modules.
+- Fetching and transforming external REST API responses.
+- Managing and persisting client-side application state.
+- Implementing simulated trading calculations and transaction records.
+- Rendering market data and candlestick charts.
+- Building search, filters, navigation, and theme preferences.
+- Separating page controllers, API clients, state modules, chart utilities, and shared UI behaviour.
 
 ## Author
 
-**Christian Sokari**
-
+**Christian Sokari**  
 Frontend developer focused on building practical web applications with HTML, CSS, and JavaScript.
 
 - GitHub: [@CDS-hub01](https://github.com/CDS-hub01)
 
 ---
 
-TradeSphere is an educational portfolio project. Market data is provided by external services and should not be treated as financial advice or a guarantee of trading performance.
+TradeSphere is an educational portfolio project. Market data is provided by third-party services and is not investment advice.
